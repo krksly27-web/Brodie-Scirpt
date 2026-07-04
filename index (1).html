@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brodie Script - Dominate the Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght=600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #050508;
+            --panel-bg: rgba(10, 11, 16, 0.7);
+            --primary-color: #ff2a5f;
+            --primary-glow: rgba(255, 42, 95, 0.4);
+            --secondary-color: #00f2fe;
+            --secondary-glow: rgba(0, 242, 254, 0.3);
+            --text-color: #f8fafc;
+            --text-muted: #64748b;
+            --border-color: rgba(255, 255, 255, 0.03);
+            --panel-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .nav-logo, .duration, .price {
+            font-family: 'Oxanium', sans-serif !important;
+        }
+
+        /* Abstract Tech Lines Background */
+        .bg-lines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(transparent 50%, var(--bg-color) 100%),
+                linear-gradient(to right, rgba(255,255,255,0.01) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.01) 1px, transparent 1px);
+            background-size: 100% 100%, 60px 60px, 60px 60px;
+            z-index: -2;
+        }
+
+        .bg-glow-orb {
+            position: fixed;
+            top: -10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.05) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bg-glow-orb-2 {
+            position: fixed;
+            bottom: -10%;
+            left: -10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255, 42, 95, 0.06) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Top Banner Info */
+        .top-bar {
+            background: linear-gradient(90deg, var(--primary-color), #7c3aed);
+            height: 4px;
+            width: 100%;
+            position: fixed;
+            top: 0; left: 0;
+            z-index: 1001;
+        }
+
+        /* Navbar UI */
+        nav {
+            position: fixed;
+            top: 4px;
+            width: 100%;
+            background: rgba(5, 5, 8, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+        }
+
+        .nav-logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-logo span {
+            color: var(--primary-color);
+            text-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        /* Language Button Minimalist */
+        .menu-container { position: relative; margin-left: 20px; }
+        .hamburger-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--panel-border);
+            cursor: pointer;
+            padding: 10px 14px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-color);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .hamburger-btn:hover {
+            border-color: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%; left: 0;
+            background: #090a0f;
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            min-width: 160px;
+            margin-top: 10px;
+            z-index: 99999;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        }
+        .dropdown-menu.show { display: block !important; }
+
+        .dropdown-label {
+            padding: 12px 16px 4px 16px;
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+        .dropdown-item {
+            padding: 10px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            transition: all 0.2s;
+        }
+        .dropdown-item:hover {
+            background: rgba(255,255,255,0.03);
+            color: var(--primary-color);
+        }
+
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: #fff; }
+
+        /* Container Framework */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+
+        /* Hero Layout Split / Modern */
+        #home { padding: 220px 0 80px 0; text-align: center; }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 42, 95, 0.06);
+            border: 1px solid rgba(255, 42, 95, 0.2);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .hero-logo {
+            font-size: 76px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .hero-logo span {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.8);
+        }
+
+        .slogan {
+            font-size: 15px;
+            color: var(--text-muted);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 16px 38px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            margin: 8px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-primary {
+            background: var(--primary-color);
+            color: #fff;
+            border: 1px solid transparent;
+            box-shadow: 0 4px 15px rgba(255, 42, 95, 0.3);
+        }
+        .btn-primary:hover {
+            background: transparent;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 25px var(--primary-glow);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.02);
+            color: #fff;
+            border: 1px solid var(--panel-border);
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.06);
+            transform: translateY(-2px);
+        }
+
+        /* Global Sections Setup */
+        section { padding: 80px 0; position: relative; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-title { font-size: 42px; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; }
+        .section-title span { color: var(--primary-color); }
+        .section-desc { font-size: 14px; color: var(--text-muted); margin-top: 8px; }
+
+        /* Pricing Sleek Cards */
+        .pricing-table {
+            display: flex; gap: 25px; justify-content: center; flex-wrap: wrap;
+        }
+        .pricing-col { flex: 1; min-width: 250px; max-width: 275px; }
+        
+        .price-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 45px 30px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        .price-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 42, 95, 0.3);
+            background: rgba(14, 16, 24, 0.8);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .price-card.featured {
+            border-color: rgba(0, 242, 254, 0.25);
+        }
+        .price-card.featured:hover {
+            border-color: var(--secondary-color);
+        }
+        .price-card.featured .badge {
+            position: absolute; top: 15px; right: 15px;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--secondary-color);
+            font-size: 9px; font-weight: 700; padding: 4px 10px; border-radius: 4px;
+        }
+
+        .duration { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; }
+        .price { font-size: 48px; font-weight: 700; color: #fff; margin-bottom: 30px; }
+        .price span { color: var(--primary-color); font-size: 24px; vertical-align: super; }
+
+        /* Features Dashboard Blocks */
+        .features-grid { display: flex; gap: 25px; flex-wrap: wrap; }
+        .features-cell { flex: 1; min-width: 45%; }
+        
+        .feature-box {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 40px;
+            height: 100%;
+        }
+        .feature-box h3 {
+            font-size: 22px; text-transform: uppercase; color: #fff; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 10px; letter-spacing: 1px;
+        }
+        .feature-box h3::before {
+            content: ''; display: inline-block; width: 6px; height: 6px; background: var(--primary-color); border-radius: 50%;
+            box-shadow: 0 0 8px var(--primary-color);
+        }
+        .feature-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 600px) { .feature-list { grid-template-columns: 1fr; } }
+        
+        .feature-list li {
+            color: #94a3b8; font-size: 14px; position: relative; padding-left: 18px;
+        }
+        .feature-list li::before {
+            content: '▫'; position: absolute; left: 0; color: var(--primary-color);
+        }
+
+        /* Contact Panel */
+        .contact-card {
+            background: radial-gradient(rgba(255,42,95,0.03) 0%, transparent 100%), var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 20px; padding: 60px 40px; text-align: center; max-width: 750px; margin: 0 auto;
+        }
+
+        footer { padding: 50px 0; text-align: center; border-top: 1px solid var(--border-color); color: #475569; font-size: 12px; }
+
+        @media (max-width: 900px) {
+            .features-cell { min-width: 100%; }
+            nav { padding: 15px 5%; }
+            .nav-links { display: none; }
+            .hero-logo { font-size: 52px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar"></div>
+    <div class="bg-lines"></div>
+    <div class="bg-glow-orb"></div>
+    <div class="bg-glow-orb-2"></div>
+
+    <nav>
+        <div class="nav-left">
+            <div class="nav-logo">Brodie<span>Script</span></div>
+            
+            <div class="menu-container">
+                <button class="hamburger-btn" id="menuToggle">
+                    <span>🌐</span> <span id="currentLang">FR</span>
+                </button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <div class="dropdown-label" id="langLabel">Langue</div>
+                    <div class="dropdown-item" id="btn-fr">Français <span>🇫🇷</span></div>
+                    <div class="dropdown-item" id="btn-en">English <span>🇺🇸</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home" id="navHome">Accueil</a>
+            <a href="#pricing" id="navPricing">Tarifs</a>
+            <a href="#features" id="navFeatures">Fonctionnalités</a>
+            <a href="#contact" id="navContact">Contact</a>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="container">
+            <div class="hero-badge">Build 2026 Active</div>
+            <h1 class="hero-logo">Brodie <span>Script</span></h1>
+            <p class="slogan">Dominate the Game</p>
+            <div>
+                <a href="#pricing" class="btn btn-primary" id="btnViewPricing">Voir les Tarifs</a>
+                <a href="https://discord.gg/brodie" target="_blank" class="btn btn-secondary" id="btnJoinDiscord">Rejoindre Discord</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="titlePricing">Nos <span>Tarifs</span></h2>
+                <div class="section-desc">Accès instantané sécurisé par notre bot d'authentification</div>
+            </div>
+            
+            <div class="pricing-table">
+                <div class="pricing-col">
+                    <div class="price-card">
+                        <div class="duration" id="p1">1 Semaine</div>
+                        <div class="price">15<span>$</span></div>
+                        <a href="https://discord.gg/brodie" target="_blank" class="btn btn-primary buy-btn" style="width: 100%; margin: 0;">Acheter</a>
+                    </div>
+                </div>
+                
+                <div class="pricing-col">
+                    <div class="price-card">
+                        <div class="duration" id="p2">2 Semaines</div>
+                        <div class="price">30<span>$</span></div>
+                        <a href="https://discord.gg/brodie" target="_blank" class="btn btn-primary buy-btn" style="width: 100%; margin: 0;">Acheter</a>
+                    </div>
+                </div>
+
+                <div class="pricing-col">
+                    <div class="price-card featured">
+                        <div class="badge">BEST</div>
+                        <div class="duration" id="p3">4 Semaines</div>
+                        <div class="price">45<span>$</span></div>
+                        <a href="https://discord.gg/brodie" target="_blank" class="btn btn-primary buy-btn" style="width: 100%; margin: 0; background: linear-gradient(90deg, #00f2fe, #4facfe); box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);">Acheter</a>
+                    </div>
+                </div>
+
+                <div class="pricing-col">
+                    <div class="price-card">
+                        <div class="duration" id="p4">Certificat 1 An</div>
+                        <div class="price">20<span>$</span></div>
+                        <a href="https://discord.gg/brodie" target="_blank" class="btn btn-primary buy-btn" style="width: 100%; margin: 0;">Acheter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="titleFeatures"><span>Fonctionnalités</span></h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="features-cell">
+                    <div class="feature-box">
+                        <h3>ESP</h3>
+                        <ul class="feature-list">
+                            <li>Enable ESP</li>
+                            <li>ESP Box</li>
+                            <li>ESP Mini Map</li>
+                            <li>ESP Lines</li>
+                            <li>ESP Distance</li>
+                            <li>ESP Skeleton</li>
+                            <li>ESP Counter</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="features-cell">
+                    <div class="feature-box">
+                        <h3>Aimbot</h3>
+                        <ul class="feature-list">
+                            <li>Enable Aimbot</li>
+                            <li>Aimbot Line</li>
+                            <li>Aim Indicator</li>
+                            <li>Visibility Check</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="features-cell">
+                    <div class="feature-box">
+                        <h3>Misc</h3>
+                        <ul class="feature-list">
+                            <li>Center Crosshair</li>
+                            <li>Field of View (FOV)</li>
+                            <li>Speed Hack</li>
+                            <li>Player Size Modifier</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="features-cell">
+                    <div class="feature-box">
+                        <h3>Pray</h3>
+                        <ul class="feature-list">
+                            <li>Pray</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-card">
+                <h2 class="section-title" id="titleContact">Rejoignez la <span>Communauté</span></h2>
+                <p style="color: var(--text-muted); margin: 20px 0 35px 0; font-size: 15px;" id="textContact">Pour acheter, obtenir du support ou discuter avec les autres membres, rejoignez notre serveur officiel.</p>
+                <a href="https://discord.gg/brodie" target="_blank" class="btn btn-primary" id="btnDiscordJoin" style="background-color: #5865F2; box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3); border: none;">Join Discord</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Brodie Script. <span id="textFooter">Tous droits réservés.</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Gestion du menu Langue Dropdown
+        const menuToggle = document.getElementById('menuToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        const currentLangLabel = document.getElementById('currentLang');
+
+        function toggleMenu(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('show');
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        menuToggle.addEventListener('touchstart', toggleMenu, { passive: false });
+
+        document.addEventListener('click', () => dropdownMenu.classList.remove('show'));
+        document.addEventListener('touchstart', () => dropdownMenu.classList.remove('show'));
+
+        // Traductions FR/EN
+        const translations = {
+            fr: {
+                langLabel: "Langue", navHome: "Accueil", navPricing: "Tarifs", navFeatures: "Fonctionnalités", navContact: "Contact",
+                btnViewPricing: "Voir les Tarifs", btnJoinDiscord: "Rejoindre Discord", titlePricing: "Nos <span>Tarifs</span>",
+                titleFeatures: "<span>Fonctionnalités</span>", titleContact: "Rejoignez la <span>Communauté</span>",
+                textContact: "Pour acheter, obtenir du support ou discuter avec les autres membres, rejoignez notre serveur officiel.",
+                textFooter: "Tous droits réservés.", p1: "1 Semaine", p2: "2 Semaines", p3: "4 Semaines", p4: "Certificat 1 An", buyBtn: "Acheter"
+            },
+            en: {
+                langLabel: "Language", navHome: "Home", navPricing: "Pricing", navFeatures: "Features", navContact: "Contact",
+                btnViewPricing: "View Pricing", btnJoinDiscord: "Join Discord", titlePricing: "Our <span>Pricing</span>",
+                titleFeatures: "<span>Features</span>", titleContact: "Join the <span>Community</span>",
+                textContact: "To buy, get support or chat with other members, join our official server.",
+                textFooter: "All rights reserved.", p1: "1 Week", p2: "2 Weeks", p3: "4 Weeks", p4: "1 Year Certificate", buyBtn: "Buy Now"
+            }
+        };
+
+        function changeLanguage(lang) {
+            const data = translations[lang];
+            currentLangLabel.innerText = lang.toUpperCase();
+            document.getElementById('langLabel').innerText = data.langLabel;
+            document.getElementById('navHome').innerText = data.navHome;
+            document.getElementById('navPricing').innerText = data.navPricing;
+            document.getElementById('navFeatures').innerText = data.navFeatures;
+            document.getElementById('navContact').innerText = data.navContact;
+            document.getElementById('btnViewPricing').innerText = data.btnViewPricing;
+            document.getElementById('btnJoinDiscord').innerText = data.btnJoinDiscord;
+            document.getElementById('titlePricing').innerHTML = data.titlePricing;
+            document.getElementById('titleFeatures').innerHTML = data.titleFeatures;
+            document.getElementById('titleContact').innerHTML = data.titleContact;
+            document.getElementById('textContact').innerText = data.textContact;
+            document.getElementById('textFooter').innerText = data.textFooter;
+            document.getElementById('p1').innerText = data.p1;
+            document.getElementById('p2').innerText = data.p2;
+            document.getElementById('p3').innerText = data.p3;
+            document.getElementById('p4').innerText = data.p4;
+
+            document.querySelectorAll('.buy-btn').forEach(btn => {
+                if(!btn.parentElement.classList.contains('featured')) {
+                    btn.innerText = data.buyBtn;
+                } else {
+                    btn.innerText = lang === 'fr' ? 'Acheter' : 'Buy Now';
+                }
+            });
+            document.documentElement.lang = lang;
+            dropdownMenu.classList.remove('show');
+        }
+
+        document.getElementById('btn-fr').addEventListener('click', () => changeLanguage('fr'));
+        document.getElementById('btn-en').addEventListener('click', () => changeLanguage('en'));
+
+        // Système de suivi des visites en local
+        function inscrireVisite() {
+            fetch('http://127.0.0.1:5000/api/visite', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            }).catch(e => console.log("Statistiques locales non connectées."));
+        }
+        document.addEventListener('DOMContentLoaded', inscrireVisite);
+    </script>
+</body>
+</html>
